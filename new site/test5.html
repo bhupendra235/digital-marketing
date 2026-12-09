@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VisionStack helps small businesses and organizations grow with digital marketing, social media ads, creative, content, SEO, and SEM.">
+    <meta name="theme-color" content="#f8f7f3">
+    <title>VisionStack — Digital marketing that moves you forward</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #17241f;
+            --muted: #68736d;
+            --paper: #f8f7f3;
+            --white: #fff;
+            --line: #e7e8e1;
+            --green: #c9f36a;
+            --green-dark: #91c438;
+            --coral: #ff765e;
+            --serif: Georgia, "Times New Roman", serif;
+            --sans: "DM Sans", Arial, sans-serif;
+            --display: "Manrope", Arial, sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: inherit; text-decoration: none; }
+        button, input, textarea { font: inherit; }
+        button, a { -webkit-tap-highlight-color: transparent; }
+        .container { width: min(1120px, calc(100% - 64px)); margin: 0 auto; }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #53624f;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+        .eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: var(--green-dark); content: ""; }
+        .section-heading {
+            max-width: 700px;
+            margin: 15px 0 0;
+            font-family: var(--display);
+            font-size: clamp(36px, 5vw, 58px);
+            font-weight: 600;
+            letter-spacing: -.065em;
+            line-height: 1.08;
+        }
+        .section-copy { max-width: 490px; margin: 17px 0 0; color: var(--muted); font-size: 16px; line-height: 1.75; }
+        .button {
+            display: inline-flex;
+            min-height: 49px;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 21px;
+            border: 1px solid var(--ink);
+            border-radius: 5px;
+            background: var(--ink);
+            color: var(--white);
+            font-size: 13px;
+            font-weight: 700;
+            transition: transform .2s ease, background .2s ease;
+        }
+        .button:hover { transform: translateY(-2px); background: #2a3932; }
+        .button-light { border-color: var(--line); background: transparent; color: var(--ink); }
+        .button-light:hover { background: var(--white); }
+        .arrow { font-size: 18px; line-height: 1; }
+
+        .site-header {
+            position: sticky;
+            z-index: 20;
+            top: 0;
+            border-bottom: 1px solid rgba(23, 36, 31, .07);
+            background: rgba(248, 247, 243, .92);
+            backdrop-filter: blur(14px);
+        }
+        .nav-wrap { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 28px; }
+        .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 21px; font-weight: 800; letter-spacing: -.07em; }
+        .brand-mark { position: relative; width: 25px; height: 25px; overflow: hidden; border-radius: 8px; background: var(--green); transform: rotate(-8deg); }
+        .brand-mark::before, .brand-mark::after { position: absolute; width: 15px; height: 7px; border-radius: 8px; background: var(--ink); content: ""; transform: rotate(-42deg); }
+        .brand-mark::before { top: 6px; left: 7px; }
+        .brand-mark::after { top: 13px; left: 2px; }
+        .nav-links { display: flex; align-items: center; gap: 30px; margin: 0; padding: 0; list-style: none; }
+        .nav-links a { color: #4e5a54; font-size: 13px; font-weight: 600; transition: color .2s ease; }
+        .nav-links a:hover { color: var(--ink); }
+        .nav-actions { display: flex; align-items: center; gap: 18px; }
+        .nav-login { font-size: 13px; font-weight: 600; }
+        .nav-cta { min-height: 42px; padding: 0 16px; }
+        .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--ink); cursor: pointer; font-size: 20px; }
+
+        .hero { position: relative; overflow: hidden; padding: 83px 0 92px; }
+        .hero::after { position: absolute; z-index: -1; top: -190px; right: -180px; width: 570px; height: 570px; border: 1px solid #e8e9df; border-radius: 50%; content: ""; }
+        .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 44px; }
+        .hero h1 {
+            max-width: 610px;
+            margin: 19px 0 18px;
+            font-family: var(--display);
+            font-size: clamp(52px, 7vw, 82px);
+            font-weight: 600;
+            letter-spacing: -.085em;
+            line-height: .99;
+        }
+        .hero h1 em { color: #719d2b; font-family: var(--serif); font-weight: 400; letter-spacing: -.07em; }
+        .hero-copy { max-width: 470px; color: var(--muted); font-size: 16px; line-height: 1.75; }
+        .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 27px; }
+        .hero-proof { display: flex; align-items: center; gap: 12px; margin-top: 33px; color: var(--muted); font-size: 12px; }
+        .avatar-stack { display: flex; padding-left: 6px; }
+        .avatar-stack span { display: grid; width: 29px; height: 29px; margin-left: -6px; place-items: center; border: 2px solid var(--paper); border-radius: 50%; background: #e8c2a4; color: #47372f; font-size: 9px; font-weight: 700; }
+        .avatar-stack span:nth-child(2) { background: #d3ddc1; }
+        .avatar-stack span:nth-child(3) { background: #dbc5df; }
+        .avatar-stack span:nth-child(4) { background: #f3c5a5; }
+        .hero-art { position: relative; min-height: 465px; }
+        .hero-photo { position: absolute; top: 12px; right: 7px; width: 83%; height: 405px; overflow: hidden; border-radius: 155px 155px 9px 9px; background: #d9e3cb; }
+        .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+        .hero-photo::after { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 53%, rgba(23, 36, 31, .28)); content: ""; }
+        .growth-card {
+            position: absolute;
+            z-index: 2;
+            right: -5px;
+            bottom: 0;
+            width: 238px;
+            padding: 17px;
+            border: 1px solid rgba(23, 36, 31, .08);
+            border-radius: 8px;
+            background: var(--white);
+            box-shadow: 0 16px 55px rgba(23, 36, 31, .13);
+        }
+        .growth-card-top { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 10px; }
+        .growth-card-top span:last-child { padding: 5px 8px; border-radius: 20px; background: #eff8df; color: #5f8c20; font-size: 9px; font-weight: 700; }
+        .growth-value { margin-top: 11px; font-family: var(--display); font-size: 29px; font-weight: 700; letter-spacing: -.06em; }
+        .growth-value small { color: #5e9d39; font-family: var(--sans); font-size: 11px; letter-spacing: 0; }
+        .chart { display: flex; height: 68px; align-items: end; gap: 7px; margin-top: 12px; }
+        .chart i { flex: 1; border-radius: 3px 3px 0 0; background: #d8edb7; }
+        .chart i:nth-child(1) { height: 35%; }
+        .chart i:nth-child(2) { height: 50%; }
+        .chart i:nth-child(3) { height: 44%; }
+        .chart i:nth-child(4) { height: 68%; }
+        .chart i:nth-child(5) { height: 59%; }
+        .chart i:nth-child(6) { height: 77%; }
+        .chart i:nth-child(7) { height: 100%; background: var(--green-dark); }
+        .floating-note { position: absolute; top: 65px; left: -9px; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 1px solid rgba(23,36,31,.08); border-radius: 6px; background: var(--white); box-shadow: 0 10px 30px rgba(23,36,31,.08); font-size: 11px; font-weight: 700; }
+        .note-dot { display: grid; width: 27px; height: 27px; place-items: center; border-radius: 50%; background: var(--green); font-size: 14px; }
+        .hero-stamp { position: absolute; bottom: 38px; left: 25px; display: grid; width: 66px; height: 66px; place-items: center; border: 1px solid var(--white); border-radius: 50%; background: var(--coral); color: var(--white); font-family: var(--serif); font-size: 25px; transform: rotate(-13deg); }
+
+        .client-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .client-wrap { display: flex; min-height: 104px; align-items: center; justify-content: space-between; gap: 24px; }
+        .client-label { max-width: 150px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+        .client-name { color: #839087; font-family: var(--display); font-size: 17px; font-weight: 800; letter-spacing: -.06em; }
+        .client-name:nth-last-child(odd) { font-family: var(--serif); font-style: italic; }
+
+        .services { padding: 112px 0; }
+        .section-top { display: flex; align-items: end; justify-content: space-between; gap: 25px; }
+        .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 47px; }
+        .service-card { min-height: 245px; padding: 23px 20px; border: 1px solid var(--line); border-radius: 7px; background: rgba(255,255,255,.55); transition: transform .22s ease, box-shadow .22s ease, background .22s ease; }
+        .service-card:hover { transform: translateY(-5px); background: var(--white); box-shadow: 0 15px 38px rgba(23,36,31,.07); }
+        .service-icon { display: grid; width: 43px; height: 43px; place-items: center; border-radius: 12px; background: #edf5df; font-size: 19px; }
+        .service-card:nth-child(2) .service-icon { background: #fff0e8; }
+        .service-card:nth-child(3) .service-icon { background: #eaf0f6; }
+        .service-card:nth-child(4) .service-icon { background: #f4eaf3; }
+        .service-card h3 { margin: 24px 0 8px; font-family: var(--display); font-size: 17px; letter-spacing: -.04em; }
+        .service-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+        .service-link { display: inline-block; margin-top: 16px; color: #53624f; font-size: 11px; font-weight: 700; }
+
+        .feature { padding: 96px 0; background: #eef0e9; }
+        .feature-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 83px; }
+        .feature-visual { position: relative; min-height: 425px; overflow: hidden; border-radius: 8px; background: #d4dfcb; }
+        .feature-visual img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+        .feature-overlay { position: absolute; right: 20px; bottom: 20px; left: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; border-radius: 5px; background: var(--white); }
+        .feature-overlay strong { font-family: var(--display); font-size: 13px; }
+        .feature-overlay span { color: var(--muted); font-size: 10px; }
+        .feature-overlay b { color: #5d8c22; font-size: 14px; }
+        .feature-copy h2 { margin-top: 16px; }
+        .feature-list { display: grid; gap: 17px; margin: 28px 0 0; padding: 0; list-style: none; }
+        .feature-list li { display: flex; align-items: flex-start; gap: 12px; color: #4f5c55; font-size: 13px; line-height: 1.6; }
+        .check { display: grid; width: 20px; height: 20px; flex: 0 0 20px; place-items: center; border-radius: 50%; background: var(--green); color: var(--ink); font-size: 11px; font-weight: 800; }
+        .feature-copy .button { margin-top: 29px; }
+
+        .results { padding: 102px 0; }
+        .results-band { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); align-items: center; gap: 20px; padding: 35px; border-radius: 8px; background: var(--ink); color: var(--white); }
+        .results-intro { max-width: 220px; color: #d0d8d1; font-size: 12px; line-height: 1.65; }
+        .results-intro strong { display: block; margin-bottom: 7px; color: var(--white); font-family: var(--display); font-size: 18px; letter-spacing: -.04em; }
+        .metric { padding-left: 20px; border-left: 1px solid #435149; }
+        .metric strong { display: block; color: var(--green); font-family: var(--display); font-size: clamp(27px, 3.8vw, 42px); letter-spacing: -.07em; }
+        .metric span { color: #c1ccc4; font-size: 10px; }
+
+        .work { padding: 104px 0; background: #f0eee7; }
+        .work-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; margin-top: 42px; }
+        .work-card { position: relative; min-height: 350px; overflow: hidden; border-radius: 7px; background: #d9dfd0; }
+        .work-card img { position: absolute; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+        .work-card:hover img { transform: scale(1.04); }
+        .work-card::after { position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgba(16, 29, 22, .78)); content: ""; }
+        .work-info { position: absolute; z-index: 1; right: 24px; bottom: 23px; left: 24px; display: flex; align-items: end; justify-content: space-between; gap: 12px; color: var(--white); }
+        .work-info span { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+        .work-info h3 { margin: 6px 0 0; font-family: var(--display); font-size: 24px; letter-spacing: -.05em; }
+        .work-info b { display: grid; width: 38px; height: 38px; flex: 0 0 38px; place-items: center; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; font-size: 17px; }
+
+        .testimonials { padding: 105px 0; }
+        .quote-layout { display: grid; grid-template-columns: .7fr 1.3fr; align-items: center; gap: 80px; margin-top: 42px; }
+        .quote-rating { color: #a4c44f; font-size: 17px; letter-spacing: .1em; }
+        .quote-rating span { margin-left: 8px; color: var(--muted); font-size: 11px; letter-spacing: 0; }
+        blockquote { margin: 16px 0 25px; font-family: var(--serif); font-size: clamp(24px, 3.2vw, 37px); letter-spacing: -.035em; line-height: 1.38; }
+        .quote-author { display: flex; align-items: center; gap: 12px; }
+        .author-avatar { display: grid; width: 43px; height: 43px; place-items: center; border-radius: 50%; background: #ead0bc; font-size: 14px; font-weight: 700; }
+        .quote-author strong { display: block; font-size: 12px; }
+        .quote-author small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+        .quote-mark { color: var(--green-dark); font-family: var(--serif); font-size: 85px; line-height: .5; }
+
+        .journal { padding: 105px 0; background: #eef0e9; }
+        .journal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; margin-top: 42px; }
+        .article-card { overflow: hidden; border: 1px solid #e1e4dc; border-radius: 7px; background: var(--white); transition: transform .2s ease, box-shadow .2s ease; }
+        .article-card:hover { transform: translateY(-4px); box-shadow: 0 15px 32px rgba(23,36,31,.07); }
+        .article-image { height: 190px; overflow: hidden; background: #dce5d2; }
+        .article-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+        .article-card:hover img { transform: scale(1.04); }
+        .article-body { padding: 20px; }
+        .article-meta { color: #718078; font-size: 10px; }
+        .article-body h3 { margin: 10px 0 9px; font-family: var(--display); font-size: 18px; letter-spacing: -.045em; line-height: 1.35; }
+        .article-body p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+        .read-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 15px; font-size: 11px; font-weight: 700; }
+        .journal-action { margin-top: 30px; text-align: center; }
+
+        .faq { padding: 104px 0; }
+        .faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; }
+        .faq-list { border-top: 1px solid var(--line); }
+        .faq-list details { border-bottom: 1px solid var(--line); }
+        .faq-list summary { position: relative; padding: 21px 35px 21px 0; cursor: pointer; font-family: var(--display); font-size: 14px; font-weight: 700; list-style: none; }
+        .faq-list summary::-webkit-details-marker { display: none; }
+        .faq-list summary::after { position: absolute; top: 18px; right: 3px; color: #658d32; content: "+"; font-family: var(--sans); font-size: 22px; font-weight: 400; }
+        .faq-list details[open] summary::after { content: "−"; }
+        .faq-list details p { max-width: 570px; margin: -4px 30px 21px 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+
+        .contact { padding: 92px 0; background: var(--green); }
+        .contact-grid { display: grid; grid-template-columns: 1fr .8fr; align-items: center; gap: 60px; }
+        .contact .eyebrow { color: #485c2a; }
+        .contact .eyebrow::before { background: var(--ink); }
+        .contact h2 { max-width: 560px; margin: 15px 0 16px; font-family: var(--display); font-size: clamp(42px, 6vw, 68px); font-weight: 600; letter-spacing: -.075em; line-height: 1.02; }
+        .contact p { max-width: 440px; margin: 0; color: #4f6039; font-size: 14px; line-height: 1.7; }
+        .contact-card { padding: 25px; border: 1px solid rgba(23,36,31,.12); border-radius: 7px; background: rgba(255,255,255,.58); }
+        .contact-card > span { display: block; margin-bottom: 16px; font-family: var(--display); font-size: 17px; font-weight: 700; letter-spacing: -.04em; }
+        .contact-card a { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-top: 1px solid rgba(23,36,31,.14); font-size: 12px; font-weight: 600; }
+        .contact-card a span:last-child { font-size: 17px; }
+
+        .site-footer { padding: 45px 0 24px; background: var(--ink); color: var(--white); }
+        .footer-main { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; padding-bottom: 37px; }
+        .footer-brand { max-width: 260px; }
+        .footer-brand .brand { color: var(--white); }
+        .footer-brand p { color: #b6c0b9; font-size: 12px; line-height: 1.7; }
+        .footer-links { display: flex; gap: 64px; }
+        .footer-group strong { display: block; margin-bottom: 14px; color: var(--green); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+        .footer-group a { display: block; margin: 10px 0; color: #d5dbd6; font-size: 11px; }
+        .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 20px; border-top: 1px solid #3c4942; color: #aeb8b1; font-size: 10px; }
+        .footer-legal { display: flex; gap: 19px; }
+        .social-sidebar { position: fixed; z-index: 10; top: 50%; right: 0; display: grid; gap: 6px; padding: 8px 7px; border: 1px solid var(--line); border-right: 0; border-radius: 7px 0 0 7px; background: rgba(255,255,255,.9); box-shadow: 0 8px 24px rgba(23,36,31,.06); transform: translateY(-50%); }
+        .social-sidebar a { display: grid; width: 29px; height: 29px; place-items: center; border-radius: 4px; color: #53624f; font-size: 11px; font-weight: 800; transition: background .2s ease, color .2s ease; }
+        .social-sidebar a:hover { background: var(--green); color: var(--ink); }
+
+        @media (max-width: 900px) {
+            .nav-links { gap: 17px; }
+            .nav-actions { gap: 12px; }
+            .hero-grid { gap: 22px; }
+            .hero-art { min-height: 400px; }
+            .hero-photo { height: 350px; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .feature-grid { gap: 42px; }
+            .results-band { grid-template-columns: repeat(3, 1fr); }
+            .results-intro { grid-column: 1 / -1; max-width: 450px; }
+            .quote-layout, .faq-layout { gap: 45px; }
+            .social-sidebar { display: none; }
+        }
+        @media (max-width: 680px) {
+            html { scroll-padding-top: 70px; }
+            .container { width: min(100% - 36px, 520px); }
+            .nav-wrap { min-height: 67px; gap: 6px; }
+            .brand { gap: 7px; font-size: 19px; }
+            .menu-toggle { display: block; width: 38px; height: 38px; }
+            .nav-links {
+                position: absolute;
+                top: 66px;
+                right: 18px;
+                left: 18px;
+                display: none;
+                align-items: stretch;
+                gap: 0;
+                padding: 8px 17px;
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                background: var(--paper);
+                box-shadow: 0 18px 35px rgba(23,36,31,.1);
+            }
+            .nav-links.is-open { display: flex; flex-direction: column; }
+            .nav-links li { border-bottom: 1px solid var(--line); }
+            .nav-links li:last-child { border-bottom: 0; }
+            .nav-links a { display: block; padding: 14px 0; }
+            .nav-actions { gap: 8px; margin-left: auto; }
+            .nav-login { font-size: 11px; }
+            .nav-cta { min-height: 37px; padding: 0 10px; font-size: 10px; }
+            .hero { padding: 57px 0 55px; }
+            .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+            .hero h1 { max-width: 530px; font-size: clamp(50px, 14vw, 72px); }
+            .hero-copy { font-size: 14px; }
+            .hero-art { min-height: 350px; }
+            .hero-photo { top: 0; right: 4%; width: 84%; height: 310px; }
+            .floating-note { top: 38px; left: 0; }
+            .growth-card { right: 0; width: 210px; }
+            .hero-stamp { bottom: 25px; left: 14px; width: 55px; height: 55px; font-size: 20px; }
+            .client-wrap { min-height: unset; flex-wrap: wrap; justify-content: center; gap: 16px 26px; padding: 21px 0; }
+            .client-label { width: 100%; max-width: unset; text-align: center; }
+            .client-name { font-size: 14px; }
+            .services, .testimonials, .faq { padding: 75px 0; }
+            .section-top { align-items: flex-start; flex-direction: column; }
+            .section-heading { font-size: 42px; }
+            .services-grid { gap: 10px; margin-top: 30px; }
+            .service-card { min-height: 220px; padding: 17px 14px; }
+            .service-card h3 { font-size: 15px; }
+            .service-card p { font-size: 11px; }
+            .feature { padding: 70px 0; }
+            .feature-grid, .contact-grid { grid-template-columns: 1fr; gap: 33px; }
+            .feature-visual { min-height: 330px; }
+            .feature-copy h2 { font-size: 39px; }
+            .results { padding: 70px 0; }
+            .results-band { grid-template-columns: 1fr; gap: 21px; padding: 25px; }
+            .metric { padding: 0; border: 0; }
+            .metric strong { font-size: 36px; }
+            .work, .journal { padding: 73px 0; }
+            .work-grid { grid-template-columns: 1fr; margin-top: 30px; }
+            .work-card { min-height: 280px; }
+            .quote-layout { grid-template-columns: 1fr; gap: 12px; }
+            .quote-mark { font-size: 67px; }
+            .journal-grid { grid-template-columns: 1fr; gap: 13px; margin-top: 30px; }
+            .article-image { height: 205px; }
+            .faq-layout { grid-template-columns: 1fr; gap: 30px; }
+            .faq-heading { font-size: 39px; }
+            .contact { padding: 70px 0; }
+            .contact h2 { font-size: 52px; }
+            .contact-card { padding: 19px; }
+            .footer-main { flex-direction: column; gap: 28px; }
+            .footer-links { width: 100%; justify-content: space-between; gap: 20px; }
+            .footer-bottom { align-items: flex-start; flex-direction: column; gap: 12px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a class="brand" href="#home" aria-label="VisionStack home">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span>VisionStack</span>
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+            <nav aria-label="Main navigation">
+                <ul class="nav-links" id="primary-navigation">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#journal">Journal</a></li>
+                    <li><a href="#contact">Contact us</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <a class="nav-login" href="mailto:bvcdujher2gcvf@gmail.com?subject=Client%20login%20enquiry">Log in</a>
+                <a class="button nav-cta" href="#contact">Sign up <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="eyebrow">Digital marketing for growing businesses</span>
+                    <h1>Make your next<br>move <em>count.</em></h1>
+                    <p class="hero-copy">VisionStack helps small businesses and organizations get noticed, reach the right people, and grow with clear, creative digital marketing.</p>
+                    <div class="hero-actions">
+                        <a class="button" href="#contact">Let's grow together <span class="arrow" aria-hidden="true">↗</span></a>
+                        <a class="button button-light" href="#services">Explore services</a>
+                    </div>
+                    <div class="hero-proof">
+                        <div class="avatar-stack" aria-hidden="true"><span>SEO</span><span>AD</span><span>◎</span><span>✳</span></div>
+                        <span>Strategy, creativity, and practical support<br>for your next stage of growth.</span>
+                    </div>
+                </div>
+                <div class="hero-art" aria-label="Illustrative digital marketing campaign dashboard">
+                    <div class="hero-photo">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Creative team collaborating around a table">
+                    </div>
+                    <div class="floating-note"><span class="note-dot" aria-hidden="true">↗</span> Made for your audience</div>
+                    <div class="growth-card" aria-label="Illustrative campaign planning dashboard">
+                        <div class="growth-card-top"><span>Campaign planning</span><span>Your goals</span></div>
+                        <div class="growth-value">Your next <small>big idea</small></div>
+                        <div class="chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    </div>
+                    <div class="hero-stamp" aria-hidden="true">hi!</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="client-strip" aria-label="Our marketing capabilities">
+            <div class="container client-wrap">
+                <span class="client-label">One connected team<br>for your digital growth</span>
+                <span class="client-name">Strategy</span>
+                <span class="client-name">Social ads</span>
+                <span class="client-name">Creative</span>
+                <span class="client-name">SEO + SEM</span>
+                <span class="client-name">Content</span>
+            </div>
+        </section>
+
+        <section class="services" id="services">
+            <div class="container">
+                <div class="section-top">
+                    <div>
+                        <span class="eyebrow">What we do</span>
+                        <h2 class="section-heading">Everything you need to<br>grow online.</h2>
+                    </div>
+                    <p class="section-copy">Practical marketing support for small businesses, growing teams, and organizations—built around your goals and budget.</p>
+                </div>
+                <div class="services-grid">
+                    <article class="service-card">
+                        <span class="service-icon" aria-hidden="true">⌕</span>
+                        <h3>SEO &amp; SEM</h3>
+                        <p>Improve organic visibility and reach high-intent customers with thoughtful search campaigns.</p>
+                        <a class="service-link" href="#contact">Explore search <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article class="service-card">
+                        <span class="service-icon" aria-hidden="true">↗</span>
+                        <h3>Social media ads</h3>
+                        <p>Plan, create, and run platform-ready ads that put your offer in front of the right audience.</p>
+                        <a class="service-link" href="#contact">Explore social ads <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article class="service-card">
+                        <span class="service-icon" aria-hidden="true">✳</span>
+                        <h3>Posters &amp; creative</h3>
+                        <p>Make your promotions stand out with scroll-stopping social graphics and campaign posters.</p>
+                        <a class="service-link" href="#contact">Explore creative <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article class="service-card">
+                        <span class="service-icon" aria-hidden="true">◉</span>
+                        <h3>Content &amp; copywriting</h3>
+                        <p>Share your story with useful blog posts, website copy, and content shaped for your audience.</p>
+                        <a class="service-link" href="#contact">Explore content <span aria-hidden="true">↗</span></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature" id="about">
+            <div class="container feature-grid">
+                <div class="feature-visual">
+                    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Marketing team sharing ideas around a table">
+                    <div class="feature-overlay"><div><strong>Meet VisionStack</strong><br><span>Small-team energy. Thoughtful marketing.</span></div><b aria-hidden="true">↗</b></div>
+                </div>
+                <div class="feature-copy">
+                    <span class="eyebrow">A little about us</span>
+                    <h2 class="section-heading">A growth partner that gets <em>your goals.</em></h2>
+                    <p class="section-copy">VisionStack is a digital marketing agency founded by Bhupendra Jasiwal. We make effective marketing more accessible to small businesses and organizations, with clear communication and work shaped around what you need.</p>
+                    <ul class="feature-list">
+                        <li><span class="check" aria-hidden="true">✓</span><span>Simple, practical plans tied to your business goals.</span></li>
+                        <li><span class="check" aria-hidden="true">✓</span><span>Creative, ads, search, and content working together.</span></li>
+                        <li><span class="check" aria-hidden="true">✓</span><span>Flexible support for your stage, audience, and budget.</span></li>
+                    </ul>
+                    <a class="button" href="#contact">Meet your marketing partner <span class="arrow" aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="results" aria-label="How we help">
+            <div class="container results-band">
+                <div class="results-intro"><strong>Good marketing starts with a clear plan.</strong>We focus on the building blocks that help your business get found and grow.</div>
+                <div class="metric"><strong>Get seen</strong><span>Reach the right people</span></div>
+                <div class="metric"><strong>Stand out</strong><span>Share a memorable story</span></div>
+                <div class="metric"><strong>Grow well</strong><span>Learn and improve over time</span></div>
+            </div>
+        </section>
+
+        <section class="work" id="work">
+            <div class="container">
+                <div class="section-top">
+                    <div><span class="eyebrow">Campaign inspiration</span><h2 class="section-heading">Creative that helps<br>your brand stand out.</h2></div>
+                    <a class="button button-light" href="#contact">Plan your campaign <span class="arrow" aria-hidden="true">↗</span></a>
+                </div>
+                <div class="work-grid">
+                    <a class="work-card" href="#contact">
+                        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Fresh produce at a local market">
+                        <div class="work-info"><div><span>Social ad concept · Local food</span><h3>Make fresh finds easy to spot.</h3></div><b aria-hidden="true">↗</b></div>
+                    </a>
+                    <a class="work-card" href="#contact">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Modern independent retail store">
+                        <div class="work-info"><div><span>Campaign concept · Local retail</span><h3>Bring your neighborhood in.</h3></div><b aria-hidden="true">↗</b></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials" id="testimonials">
+            <div class="container">
+                <span class="eyebrow">Client testimonials</span>
+                <h2 class="section-heading">Honest work deserves honest <em>words.</em></h2>
+                <div class="quote-layout">
+                    <div><div class="quote-rating">OUR PROMISE <span>Founder, VisionStack</span></div></div>
+                    <div>
+                        <div class="quote-mark" aria-hidden="true">“</div>
+                        <blockquote>We're just getting started, so we don't have client reviews to share yet. Every great partnership begins with a conversation—and I'm looking forward to earning our first.</blockquote>
+                        <div class="quote-author"><span class="author-avatar" aria-hidden="true">BJ</span><span><strong>Bhupendra Jasiwal</strong><small>Founder, VisionStack</small></span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="journal" id="journal">
+            <div class="container">
+                <div class="section-top">
+                    <div><span class="eyebrow">The VisionStack journal</span><h2 class="section-heading">Ideas worth<br>putting to work.</h2></div>
+                    <p class="section-copy">Straightforward tips on social ads, content, and search marketing for growing businesses.</p>
+                </div>
+                <div class="journal-grid">
+                    <article class="article-card">
+                        <div class="article-image"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Notebook and pen ready for writing" loading="lazy"></div>
+                        <div class="article-body"><span class="article-meta">CONTENT · 6 MIN READ</span><h3>Build a brand voice people remember.</h3><p>Simple ways to sound like yourself and make your business easier to recognize.</p><a class="read-link" href="mailto:bvcdujher2gcvf@gmail.com?subject=Tell%20me%20about%20brand%20voice">Ask us about this <span aria-hidden="true">↗</span></a></div>
+                    </article>
+                    <article class="article-card">
+                        <div class="article-image"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Marketing analytics dashboard on a laptop" loading="lazy"></div>
+                        <div class="article-body"><span class="article-meta">PAID MEDIA · 8 MIN READ</span><h3>Make a small ad budget go further.</h3><p>Set a clear goal, test one idea at a time, and learn what resonates with your audience.</p><a class="read-link" href="mailto:bvcdujher2gcvf@gmail.com?subject=Tell%20me%20about%20social%20ads">Ask us about this <span aria-hidden="true">↗</span></a></div>
+                    </article>
+                    <article class="article-card">
+                        <div class="article-image"><img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Team planning their next marketing strategy" loading="lazy"></div>
+                        <div class="article-body"><span class="article-meta">SEO · 5 MIN READ</span><h3>SEO basics every small business can start with.</h3><p>Help nearby customers find you with useful pages, accurate details, and relevant content.</p><a class="read-link" href="mailto:bvcdujher2gcvf@gmail.com?subject=Tell%20me%20about%20SEO">Ask us about this <span aria-hidden="true">↗</span></a></div>
+                    </article>
+                </div>
+                <div class="journal-action"><a class="button button-light" href="#contact">Suggest a topic <span class="arrow" aria-hidden="true">↗</span></a></div>
+            </div>
+        </section>
+
+        <section class="faq" id="faq">
+            <div class="container faq-layout">
+                <div><span class="eyebrow">Frequently asked questions</span><h2 class="section-heading faq-heading">A few things you might be wondering.</h2><p class="section-copy">Not sure where to start? Tell us what you need and we’ll help you find a practical next step.</p></div>
+                <div class="faq-list">
+                    <details>
+                        <summary>What kind of businesses do you work with?</summary>
+                        <p>We support small businesses, growing teams, and organizations looking for practical digital marketing that fits their audience and goals.</p>
+                    </details>
+                    <details>
+                        <summary>Can you work with our in-house marketing team?</summary>
+                        <p>Yes. We can work alongside your team on campaigns, social ads, creative, content writing, SEO, or SEM.</p>
+                    </details>
+                    <details>
+                        <summary>How do we get started?</summary>
+                        <p>Send us a note about your business and goals. We’ll talk through what you need and suggest a clear next step.</p>
+                    </details>
+                    <details>
+                        <summary>Do you offer one-off projects or ongoing support?</summary>
+                        <p>We can help with a one-off poster or campaign, or provide ongoing support across your digital marketing.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="container contact-grid">
+                <div><span class="eyebrow">Contact VisionStack</span><h2>Ready to grow your business?</h2><p>Tell us about your business, organization, or next campaign. Bhupendra will be in touch to talk through how VisionStack can help.</p></div>
+                <div class="contact-card">
+                    <span>Get in touch with our founder.</span>
+                    <a href="mailto:bvcdujher2gcvf@gmail.com"><span>bvcdujher2gcvf@gmail.com</span><span aria-hidden="true">↗</span></a>
+                    <a href="mailto:bvcdujher2gcvf@gmail.com?subject=Let's%20talk%20digital%20marketing"><span>Start a conversation</span><span aria-hidden="true">↗</span></a>
+                    <a href="#about"><span>Bhupendra Jasiwal · Founder</span><span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <aside class="social-sidebar" aria-label="Social media links">
+        <a href="https://www.instagram.com/" aria-label="Instagram">ig</a>
+        <a href="https://www.linkedin.com/" aria-label="LinkedIn">in</a>
+        <a href="https://www.facebook.com/" aria-label="Facebook">f</a>
+    </aside>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"></span><span>VisionStack</span></a>
+                    <p>Digital marketing that helps small businesses and organizations get seen, connect, and grow.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-group"><strong>Explore</strong><a href="#about">About us</a><a href="#services">Services</a><a href="#work">Our work</a><a href="#journal">Journal</a></div>
+                    <div class="footer-group"><strong>Say hello</strong><a href="#contact">Contact</a><a href="mailto:bvcdujher2gcvf@gmail.com?subject=Client%20login%20enquiry">Log in</a><a href="#contact">Sign up</a><a href="#faq">FAQs</a></div>
+                </div>
+            </div>
+            <div class="footer-bottom"><span>© 2026 VisionStack · Founded by Bhupendra Jasiwal</span><div class="footer-legal"><a href="mailto:bvcdujher2gcvf@gmail.com">Email us</a><a href="#home">Back to top ↑</a></div></div>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navigation = document.querySelector(".nav-links");
+
+        menuToggle.addEventListener("click", () => {
+            const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+            menuToggle.setAttribute("aria-expanded", String(!isOpen));
+            menuToggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+            navigation.classList.toggle("is-open", !isOpen);
+        });
+
+        navigation.addEventListener("click", (event) => {
+            if (event.target.closest("a")) {
+                navigation.classList.remove("is-open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open navigation menu");
+            }
+        });
+    </script>
+</body>
+</html>

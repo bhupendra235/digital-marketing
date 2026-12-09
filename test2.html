@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #263248;
+            background: #f8fafc;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            margin: 0;
+        }
+
+        nav ul li a {
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, .25);
+        }
+
+        main {
+            width: min(100% - 32px, 1000px);
+            margin: 32px auto;
+        }
+
+        main>section,
+        main>article {
+            margin: 24px 0;
+            padding: 28px;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 4px 18px rgba(27, 44, 71, .07);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 48px 24px;
+        }
+
+        .hero h1 {
+            margin-top: 0;
+        }
+
+        .course-list {
+            padding-left: 24px;
+        }
+
+        .course-list li {
+            margin: 8px 0;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 12px;
+            max-width: 520px;
+        }
+
+        .contact-form input {
+            padding: 12px;
+            font: inherit;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        .contact-form input[type="submit"] {
+            border: 0;
+            background: #254da8;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #172554;
+            color: #fff;
+            padding: 24px;
+            text-align: center;
+        }
+
+        footer a {
+            color: #fff;
+        }
+
+        @media (max-width: 600px) {
+            nav ul {
+                gap: 4px;
+                padding: 12px 8px;
+            }
+
+            main>section,
+            main>article {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <style>
+            nav ul {
+                display: flex;
+                justify-content: center;
+                gap: 20px;
+                list-style: none;
+                padding: 20px 8%;
+                background-color: #254da8;
+            }
+
+            nav ul li a {
+                text-decoration: none;
+                color: #fff;
+                font-weight: bold;
+            }
+
+            nav ul li a:hover {
+                color: #dbeafe;
+            }
+        </style>
+
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <h1>SEO Learning</h1>
+            <p>Learn the fundamentals of search engine optimization and digital marketing.</p>
+        </section>
+
+        <style>
+            .t123 {
+                background-color: #eceaea;
+                color: #222;
+                padding: 20px;
+            }
+
+            .course-options {
+                display: flex;
+                justify-content: space-around;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .course-options span {
+                padding: 8px 12px;
+                background-color: #fff;
+            }
+        </style>
+
+        <section class="t123" aria-labelledby="trust-title">
+            <h2 id="trust-title">Trust badges</h2>
+            <h2>Risk-reversal examples</h2>
+            <div class="course-options">
+                <span>Free course</span>
+                <span>Paid course</span>
+            </div>
+        </section>
+
+
+        <style>
+            .social-proof {
+                padding: 28px 8%;
+                text-align: center;
+                background: #f5f7fb;
+                color: #263248;
+            }
+
+            .proof-stats {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-bottom: 24px;
+            }
+
+            .proof-stats span {
+                padding: 10px 16px;
+                border: 1px solid #dce3ee;
+                border-radius: 999px;
+                background: #fff;
+                font-weight: 600;
+            }
+
+            .testimonial-card {
+                max-width: 620px;
+                margin: 0 auto;
+                padding: 24px;
+                border-radius: 14px;
+                background: #fff;
+                box-shadow: 0 8px 24px rgba(27, 44, 71, .1);
+                text-align: left;
+            }
+
+            .testimonial-card blockquote {
+                margin: 0 0 18px;
+                color: #46536a;
+                line-height: 1.7;
+            }
+
+            .testimonial-author {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .testimonial-avatar {
+                display: grid;
+                width: 44px;
+                height: 44px;
+                place-items: center;
+                border-radius: 50%;
+                background: #e5edff;
+                color: #254da8;
+                font-weight: 700;
+            }
+
+            .testimonial-author p {
+                margin: 0;
+            }
+
+            .testimonial-role {
+                color: #68758a;
+                font-size: .9rem;
+            }
+
+            #faq {
+                margin: 12px 0;
+                padding: 12px 16px;
+                border-radius: 8px;
+                background: #badab2;
+
+            }
+
+            #faq-1 {
+                font-weight: bold;
+                color: #1e3a8a;
+                border-bottom: 1px solid #1e3a8a;
+                background: #e0f2fe;
+            }
+
+            #faq-2 {
+                font-weight: bold;
+                color: #1e3a8a;
+                border-bottom: 1px solid #1e3a8a;
+                background: #e0f2fe;
+            }
+        </style>
+
+        <section class="social-proof" aria-labelledby="social-proof-title">
+            <h2 id="social-proof-title">Trusted by learners</h2>
+            <div class="proof-stats" aria-label="Community highlights">
+                <span>★★★★★ 4.9/5 learner rating</span>
+                <span>1,200+ learners</span>
+                <span>Helpful learning community</span>
+            </div>
+            <article class="testimonial-card" aria-label="Learner testimonial">
+                <blockquote>
+                    “The lessons made SEO concepts easier to understand, and I could put what I learned into practice
+                    right
+                    away.”
+                </blockquote>
+                <div class="testimonial-author">
+                    <span class="testimonial-avatar" aria-hidden="true">AS</span>
+                    <div>
+                        <p><strong>Alex S.</strong></p>
+                        <p class="testimonial-role">Course learner</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+
+        <section id="about" aria-labelledby="seo-title">
+            <h2 id="seo-title">Search engine optimization (SEO)</h2>
+            <p>SEO helps improve a website's visibility in unpaid search results.</p>
+            <h3>SEO and SEM</h3>
+            <p><strong>SEM</strong> means search engine marketing and includes paid promotion in search results.</p>
+            <img src="./logo.png" alt="Website logo" width="160">
+        </section>
+
+        <article aria-labelledby="laptops-title">
+            <h2 id="laptops-title">Best laptops under ₹50,000</h2>
+            <p>Compare these options and check current prices and availability with each retailer.</p>
+            <ul class="course-list">
+                <li><a href="https://store.acer.com/en-in/laptops/aspire/aspire-5" target="_blank"
+                        rel="noopener noreferrer">Acer Aspire 5</a></li>
+                <li>HP Pavilion x360</li>
+                <li>Lenovo IdeaPad 3</li>
+                <li>Dell Inspiron 15</li>
+                <li>ASUS VivoBook 15</li>
+            </ul>
+            <h3>Acer Aspire 5 example specifications</h3>
+            <p>Example price: ₹49,999. Intel Core i5, 8GB RAM, 512GB SSD, 15.6-inch Full HD display.</p>
+            <p>Features may include a backlit keyboard and fingerprint reader. Specifications and prices vary by model
+                and location.</p>
+        </article>
+
+        <section id="contact" aria-labelledby="contact-title">
+            <h2 id="contact-title">Get in touch</h2>
+            <form class="contact-form" action="#" method="get">
+                <label autocomplete="name" type="text" required>Name</label>
+                <input id="name" type="text" name="name" placeholder="Enter your name" required>
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" placeholder="Enter your email" required>
+                <label for="phone">Phone number</label>
+                <input id="phone" type="tel" name="phone" placeholder="Enter your phone number">
+                <input type="submit" value="Submit">
+            </form>
+
+        </section>
+        <!-- frequently asked questions -->
+        <section id="faq" aria-labelledby="faq-title">
+
+
+            <h2 id="faq-title">Frequently Asked Questions</h2>
+            <details>
+                <summary id="faq-1">What is SEO?</summary>
+                <p>SEO stands for Search Engine Optimization. It is the practice of increasing the quantity and quality
+                    of traffic to your website through organic search engine results.</p>
+            </details>
+            <details>
+                <summary id="faq-2">What is SEM?</summary>
+                <p>SEM stands for Search Engine Marketing. It includes paid promotion in search results.</p>
+            </details>
+        </section>
+
+    </main>
+    <footer>
+        <style>
+            footer {
+                background-color: #172554;
+                padding: 20px;
+                text-align: center;
+            }
+
+            footer a {
+                color: #af0e0e;
+                text-decoration: none;
+                margin: 0 10px;
+            }
+
+            footer a:hover {
+                color: #db0c39;
+            }
+        </style>
+        <a href="#contact">Contact us</a>
+        <a href="#about">About SEO</a>
+
+
+
+    </footer>
+
+
+
+
+
+</body>
+
+</html>
