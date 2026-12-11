@@ -99,6 +99,8 @@ nav a {
     overflow: hidden;
     box-shadow: 0 10px 20px rgba(0, 0, 0, .1);
     transition: .4s;
+    flex: 1 1 300px;
+    
 }
 
 .card:hover {
@@ -333,6 +335,25 @@ footer {
 
 
 @media(max-width:768px) {
+    .hero {
+        flex-direction: column;
+        font-size: 2em;
+    }
+
+    .hero-title {
+        font-size: clamp(1.5rem, 4vw, 2.75rem);
+        width: min(90%, 767px);
+        min-height: max(48px, 3rem);
+        flex: 1 1 260px;
+    }
+
+    .btn:hover {
+        padding: 0.75em 1.5em;
+        font-size: clamp(1.5rem, 4vw, 2.75rem);
+        transform: none;
+        animation: 3s ;
+
+    }
 
     nav {
         flex-direction: column;
