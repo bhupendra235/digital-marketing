@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <style>
+        #container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        #heasdiiin {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: #b310b3;
+        }
+
+        .con12 {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #dd0e07;
+        }
+    </style>
+
+    <section ID="container">
+        <h1>Bhupendra</h1>
+        <p>Web Developer | UI/UX Designer | Open Source Contributor</p>
+        <p>Email: bhupendra@example.com</p>
+
+
+        <div class="con12">
+            <h1 id="heasdiiin">Bhupendra</h1>
+            <p>Web Developer | UI/UX Designer | Open Source Contributor</p>
+            <p>Email: bhupendra@example.com</p>
+        </div>
+
+    </section>
+
+
+    <section>
+        <style>
+            * body {
+                back ground-color: #ecd608;
+                font-family: Arial, sans-serif;
+                display: block;
+                flex-direction: column;
+                flex-wrap: wrap;
+                gap: 100px;
+
+            }
+
+            h1,
+            h2,
+            h3,
+            h4 {
+                text-align: center;
+                color: #34bd0a;
+                font-family: Arial, sans-serif;
+            }
+
+            p {
+                text-align: center;
+                color: #9b0d0d;
+                font-family: Arial, sans-serif;
+            }
+
+            :hover {
+                color: #9b0d4f;
+                text-decoration: underline;
+            }
+
+            :focus {
+                outline: 2px solid #bddb0e;
+            }
+
+            :active {
+                color: #0e0edb;
+
+            }
+
+            :first-child {
+                color: #0e0edb;
+            }
+
+            .submit-button {
+                background-color: #34bd0a;
+                color: rgb(219, 13, 13);
+                padding: 10px 20px;
+                border: 2px solid #310cd8;
+                border-radius: 50px solid #10c537;
+                cursor: pointer;
+            }
+
+            .uploadfile {
+                background-color: #c7129a;
+                color: rgb(20, 201, 13);
+                padding: 10px 20px;
+                border: 2px solid #310cd8;
+                border-radius: 50px solid #10c537;
+                cursor: pointer;
+            }
+
+            #file {
+                display: flex;
+                margin: 10px auto;
+                color: #0e0edb;
+                background-color: #0be453;
+                border: 2px solid #310cd8;
+                border-radius: 50px;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .file-input {
+                display: block;
+                margin: 10px auto;
+                color: #72070c;
+                background-color: #0be453;
+                border: 2px solid #310cd8;
+                border-radius: 10px;
+                padding: 10px 10px;
+                cursor: pointer;
+                display: inline-block;
+
+            }
+        </style>
+
+
+        <h1>Bhupendra</h1>
+        <h2>Web Developer | UI/UX Designer | Open Source Contributor</h2>
+        <h3>digital marketer</h3>
+        <h4>email:</h4>
+        <p>Web Developer | UI/UX Designer | Open Source Contributor</p>
+        <p>Email:bhdgydh@gmail.com</p>
+
+        <form action="https://formspree.io/f/mnqvydqv" method="POST">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required><br><br>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="_replyto" required><br><br>
+
+            <label for="message">Message:</label><br>
+            <textarea id="message" name="message" rows="4" required></textarea><br><br>
+            <label for="file" class="file-input">Upload your resume:</label>
+            <input type="file" name="file" id="file"><br><br>
+
+            <!-- 
+             <button type="submit" class="uploadfile">upload file</button>
+             -->
+            <button type="submit" class="submit-button">Send</button>
+            <br><br>
+            <p>Note: This form uses Formspree to handle submissions. Please ensure you have an internet connection when
+                submitting the form.</p>
+        </form>
+    </section>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,28 @@
+* body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    padding: 10px;
+    color: #f8f2f2;
+    background-color: #070000;
+
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 8%;
+    background: #b40808;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.SUBMIT {
+    background-color: #b40808;
+    color: white;
+    padding: 10px 20px;
+    border: 2px solid #49f007;
+    border-radius: 5px;
+    cursor: pointer;
+}
