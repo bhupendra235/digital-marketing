@@ -63,7 +63,7 @@ contactForm.addEventListener("submit", (event) => {
     const email = formData.get("email").toString().trim();
     const business = formData.get("business").toString().trim();
     const message = formData.get("message").toString().trim();
-    const subject = encodeURIComponent(`VisionStack enquiry from ${name}`);
+    const subject = encodeURIComponent(`AdGenius enquiry from ${name}`);
     const body = encodeURIComponent(
         `Name: ${name}\nEmail: ${email}\nBusiness: ${business || "Not provided"}\n\n${message}`
     );
